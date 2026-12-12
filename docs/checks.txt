@@ -1,0 +1,42 @@
+Локальная проверка итоговой версии
+Python 3.9.6, macOS
+
+pre-commit run --all-files
+Ruff lint................................................................Passed
+Ruff format..............................................................Passed
+Biome....................................................................Passed
+
+python -m pytest tests/test_matching.py --cov=app.matching --cov-fail-under=60
+.......                                                                  [100%]
+================================ tests coverage ================================
+_______________ coverage: platform darwin, python 3.9.6-final-0 ________________
+
+Name              Stmts   Miss  Cover
+-------------------------------------
+app/matching.py      23      0   100%
+-------------------------------------
+TOTAL                23      0   100%
+Required test coverage of 60% reached. Total coverage: 100.00%
+7 passed in 0.04s
+
+python -m pytest --cov=app --cov-report=term-missing
+..............................................                           [100%]
+================================ tests coverage ================================
+_______________ coverage: platform darwin, python 3.9.6-final-0 ________________
+
+Name              Stmts   Miss  Cover   Missing
+-----------------------------------------------
+app/__init__.py       0      0   100%
+app/database.py      36      0   100%
+app/main.py         103      0   100%
+app/matching.py      23      0   100%
+app/models.py        16      0   100%
+app/schemas.py       36      0   100%
+app/seed.py          33      5    85%   96-101
+-----------------------------------------------
+TOTAL               247      5    98%
+Coverage XML written to file coverage.xml
+46 passed in 2.19s
+
+docker compose config --quiet
+Конфигурация Compose корректна.
