@@ -11,7 +11,6 @@
 <body>
   <header class="page-header">
     <div>
-      <p class="eyebrow">Домашняя книга рецептов</p>
       <h1>Что приготовить?</h1>
       <p>Отметьте продукты, которые есть дома, и найдите подходящий рецепт.</p>
     </div>
@@ -22,7 +21,6 @@
     <div class="workspace">
       <aside class="panel">
         <h2>Мои продукты</h2>
-        <p class="hint">Общий справочник. Отметьте то, что есть в наличии.</p>
         <form id="product-form">
           <label for="product-name">Новый продукт</label>
           <div class="input-row">
@@ -53,7 +51,7 @@
             <label for="recipe-instructions">Инструкция приготовления</label>
             <textarea id="recipe-instructions" name="instructions" rows="4" required></textarea>
             <fieldset>
-              <legend>Ингредиенты - выберите хотя бы один</legend>
+              <legend>Ингредиенты (хотя бы один)</legend>
               <div id="recipe-products" class="choices compact"></div>
             </fieldset>
             <div class="actions">

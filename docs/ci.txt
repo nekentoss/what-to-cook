@@ -1,10 +1,22 @@
-GitHub Actions · Quality Gate
-https://github.com/nekentoss/what-to-cook/actions/runs/45100903792
+GitHub Actions, Quality Gate, 12 декабря 2026
+Коммит bbd70b4, ветка docs/final-defense
+https://github.com/nekentoss/what-to-cook/actions/runs/48946079548/job/150542106391
 
-2026-11-23T02:34:19.5066239Z Ruff lint................................................................Passed
-2026-11-23T02:34:19.5378966Z Ruff format..............................................................Passed
-2026-11-23T02:34:19.6219623Z Biome....................................................................Passed
-2026-11-23T02:34:20.2505141Z Required test coverage of 60% reached. Total coverage: 100.00%
-2026-11-23T02:34:23.9548659Z Coverage XML written to file coverage.xml
-2026-11-23T02:34:23.9548949Z 46 passed in 3.13s
-2026-11-23T02:34:43.7488959Z   5 passed (18.4s)
+Линтеры и форматирование
+Ruff lint................................................................Passed
+Ruff format..............................................................Passed
+Biome....................................................................Passed
+
+Покрытие алгоритма подбора
+TOTAL 23 0 100%
+Required test coverage of 60% reached. Total coverage: 100.00%
+7 passed in 0.05s
+
+Тесты и отчёт о покрытии
+TOTAL 247 5 98%
+Coverage XML written to file coverage.xml
+46 passed in 2.88s
+
+Проверка интерфейса в Chrome
+Running 5 tests using 1 worker
+5 passed (7.9s)
