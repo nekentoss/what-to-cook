@@ -43,6 +43,34 @@ def find_products(session, product_ids):
     return products
 
 
+async def validation_error(request: Request, error: RequestValidationError):
+    fields = {
+        "name": "Название",
+        "instructions": "Инструкция",
+        "ingredient_ids": "Ингредиенты",
+        "product_ids": "Имеющиеся продукты",
+    }
+    messages = {
+        "missing": "обязательное поле.",
+        "string_too_short": "введите непустой текст.",
+        "string_type": "ожидается текст.",
+        "too_short": "выберите хотя бы один продукт.",
+        "int_type": "ID должен быть целым числом.",
+        "greater_than": "ID должен быть положительным числом.",
+        "list_type": "ожидается список ID продуктов.",
+        "extra_forbidden": "неизвестное поле.",
+        "json_invalid": "некорректный JSON.",
+    }
+    details = []
+    for item in error.errors():
+        field = next((fields[part] for part in item["loc"] if part in fields), "Данные")
+        message = messages.get(item["type"], "некорректное значение.")
+        if item["type"] == "value_error":
+            message = item["msg"].removeprefix("Value error, ")
+        details.append(field + ": " + message)
+    return JSONResponse(status_code=422, content={"detail": " ".join(details)})
+
+
 def create_app(database_path=None):
     engine = make_engine(database_path)
 
@@ -59,34 +87,7 @@ def create_app(database_path=None):
     application.state.session_factory = sessionmaker(bind=engine)
     application.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
 
-    @application.exception_handler(RequestValidationError)
-    async def validation_error(request: Request, error: RequestValidationError):
-        fields = {
-            "name": "Название",
-            "instructions": "Инструкция",
-            "ingredient_ids": "Ингредиенты",
-            "product_ids": "Имеющиеся продукты",
-        }
-        messages = {
-            "missing": "обязательное поле.",
-            "string_too_short": "введите непустой текст.",
-            "string_type": "ожидается текст.",
-            "too_short": "выберите хотя бы один продукт.",
-            "int_type": "ID должен быть целым числом.",
-            "greater_than": "ID должен быть положительным числом.",
-            "list_type": "ожидается список ID продуктов.",
-            "extra_forbidden": "неизвестное поле.",
-            "json_invalid": "некорректный JSON.",
-        }
-        details = []
-        for item in error.errors():
-            field = next((fields[part] for part in item["loc"] if part in fields), "Данные")
-            message = messages.get(item["type"], "некорректное значение.")
-            if item["type"] == "value_error":
-                message = item["msg"].removeprefix("Value error, ")
-            details.append(field + ": " + message)
-        return JSONResponse(status_code=422, content={"detail": " ".join(details)})
-
+    application.add_exception_handler(RequestValidationError, validation_error)
     validation_responses = {422: {"model": ErrorResponse}}
 
     @application.get("/", include_in_schema=False)
