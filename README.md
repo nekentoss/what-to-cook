@@ -44,7 +44,7 @@ npm run test:ui
 
 ## Материалы
 
-- [Техническое задание на одной странице](docs/spec.pdf) · [Текст ТЗ](SPEC.md) · [Использование ИИ](AI_USAGE.md)
+- [Техническое задание](docs/spec.pdf) · [Текст ТЗ](SPEC.md) · [Использование ИИ](AI_USAGE.md)
 - [Ревью MVP](REVIEW.md) и [бэклог с приоритетами](TODO.md)
 - [Анализ кода](ANALYSIS.md) и [результаты рефакторинга](REFACTORING.md)
-- [Четыре слайда к защите](docs/defense.pdf) · [PowerPoint с заметками к выступлению](docs/defense.pptx)
+
